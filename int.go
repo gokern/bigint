@@ -86,6 +86,11 @@ func (i Int) Sub(o Int) Int {
 	return Int{v: norm(new(big.Int).Sub(view(i.v), view(o.v)))}
 }
 
+// Mul returns i * o.
+func (i Int) Mul(o Int) Int {
+	return Int{v: norm(new(big.Int).Mul(view(i.v), view(o.v)))}
+}
+
 // Neg returns -i.
 func (i Int) Neg() Int {
 	return Int{v: norm(new(big.Int).Neg(view(i.v)))}

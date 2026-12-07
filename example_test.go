@@ -51,6 +51,19 @@ func ExampleUint_MarshalJSON() {
 	// {"amount":0} <nil>
 }
 
+func ExampleUint_Mul() {
+	price := bigint.FromUint64(250)
+	quantity := bigint.FromUint64(4_000_000_000_000)
+
+	fmt.Println(price.Mul(quantity))
+	// Output: 1000000000000000
+}
+
+func ExampleUintFromBytes() {
+	fmt.Println(bigint.UintFromBytes([]byte{0x01, 0x00}), bigint.UintFromBytes(nil))
+	// Output: 256 0
+}
+
 func Example_nullable() {
 	var fee null.Null[bigint.Uint] // unknown
 

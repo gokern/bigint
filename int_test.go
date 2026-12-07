@@ -233,3 +233,36 @@ func TestZero_hasOneInternalForm(t *testing.T) {
 
 	assert.True(t, reflect.DeepEqual(zeroU, zeroU.Add(zeroU)))
 }
+
+func TestMulAndBytes(t *testing.T) {
+	t.Parallel()
+
+	big1 := mustUint(t, overUint64)
+	assert.Equal(t, "340282366920938463463374607431768211456", big1.Mul(big1).String())
+	assert.True(t, reflect.DeepEqual(bigint.Uint{}, big1.Mul(bigint.Uint{})))
+	assert.True(t, reflect.DeepEqual(bigint.Uint{}, bigint.Uint{}.Mul(big1)))
+
+	neg := bigint.FromInt64(-3)
+	assert.Equal(t, "-21", neg.Mul(bigint.FromInt64(7)).String())
+	assert.Equal(t, "9", neg.Mul(neg).String())
+	assert.True(t, reflect.DeepEqual(bigint.Int{}, neg.Mul(bigint.Int{})))
+	assert.Equal(t, "-3", neg.String(), "Mul must not change its receiver")
+
+	assert.Equal(t, "256", bigint.UintFromBytes([]byte{1, 0}).String())
+	assert.Equal(t, "256", bigint.UintFromBytes([]byte{0, 0, 1, 0}).String())
+	assert.Equal(
+		t,
+		"18446744073709551616",
+		bigint.UintFromBytes([]byte{1, 0, 0, 0, 0, 0, 0, 0, 0}).String(),
+	)
+
+	for _, in := range [][]byte{nil, {}, {0}, {0, 0, 0}} {
+		assert.True(t, reflect.DeepEqual(bigint.Uint{}, bigint.UintFromBytes(in)), "%v", in)
+	}
+
+	raw := []byte{0xff}
+	got := bigint.UintFromBytes(raw)
+	raw[0] = 0
+
+	assert.Equal(t, "255", got.String(), "the input bytes are not retained")
+}

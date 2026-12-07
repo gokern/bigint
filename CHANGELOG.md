@@ -7,6 +7,7 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `Uint.Mul`, `Int.Mul` and `UintFromBytes` (big-endian unsigned bytes).
 - `Uint` and `Int`, immutable arbitrary-precision integers over `math/big`
   whose zero value is a valid 0 and which cannot be compared with `==`.
 - `NewUint`, `ParseUint`, `FromUint64`, `FromBig`, `ParseInt`, `FromInt64`,

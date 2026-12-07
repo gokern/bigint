@@ -43,6 +43,12 @@ func ParseUint(s string) (Uint, error) {
 	return Uint{v: parsed}, nil
 }
 
+// UintFromBytes returns the value of b read as a big-endian unsigned integer.
+// Nil and empty input are zero; leading zero bytes are ignored.
+func UintFromBytes(b []byte) Uint {
+	return Uint{v: norm(new(big.Int).SetBytes(b))}
+}
+
 // FromUint64 returns the Uint with the value n.
 func FromUint64(n uint64) Uint {
 	if n == 0 {
@@ -90,6 +96,11 @@ func (u Uint) Add(o Uint) Uint {
 // Sub returns u - o, which is negative when o is greater.
 func (u Uint) Sub(o Uint) Int {
 	return Int{v: norm(new(big.Int).Sub(view(u.v), view(o.v)))}
+}
+
+// Mul returns u * o.
+func (u Uint) Mul(o Uint) Uint {
+	return Uint{v: norm(new(big.Int).Mul(view(u.v), view(o.v)))}
 }
 
 // Int returns the same value as a signed [Int].

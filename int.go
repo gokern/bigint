@@ -22,7 +22,7 @@ func FromBig(v *big.Int) Int {
 		return Int{v: nil}
 	}
 
-	return Int{v: new(big.Int).Set(v)}
+	return Int{v: norm(new(big.Int).Set(v))}
 }
 
 // ParseInt reads a base-10 integer with the rule of [big.Int.SetString]: an
@@ -78,17 +78,17 @@ func (i Int) Int64() (int64, bool) {
 
 // Add returns i + o.
 func (i Int) Add(o Int) Int {
-	return Int{v: new(big.Int).Add(view(i.v), view(o.v))}
+	return Int{v: norm(new(big.Int).Add(view(i.v), view(o.v)))}
 }
 
 // Sub returns i - o.
 func (i Int) Sub(o Int) Int {
-	return Int{v: new(big.Int).Sub(view(i.v), view(o.v))}
+	return Int{v: norm(new(big.Int).Sub(view(i.v), view(o.v)))}
 }
 
 // Neg returns -i.
 func (i Int) Neg() Int {
-	return Int{v: new(big.Int).Neg(view(i.v))}
+	return Int{v: norm(new(big.Int).Neg(view(i.v)))}
 }
 
 // Uint returns the same value as a [Uint]; a negative value is [ErrNegative].

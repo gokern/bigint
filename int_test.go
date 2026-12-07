@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"math"
 	"math/big"
+	"reflect"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -181,4 +182,54 @@ func TestInt_arithmeticAndConversion(t *testing.T) {
 
 	delta := mustUint(t, "3").Sub(mustUint(t, "10"))
 	assert.Equal(t, "-7", delta.String())
+}
+
+func TestZero_hasOneInternalForm(t *testing.T) {
+	t.Parallel()
+
+	zeroU, zeroI := bigint.Uint{}, bigint.Int{}
+	one, minusOne := bigint.FromUint64(1), bigint.FromInt64(-1)
+
+	fromNew, err := bigint.NewUint(new(big.Int))
+	require.NoError(t, err)
+
+	fromSub, err := one.Sub(one).Uint()
+	require.NoError(t, err)
+
+	fromInt, err := zeroI.Uint()
+	require.NoError(t, err)
+
+	var scanned, unmarshaled bigint.Uint
+
+	require.NoError(t, scanned.Scan("0"))
+	require.NoError(t, unmarshaled.UnmarshalText([]byte("+0")))
+
+	for name, got := range map[string]bigint.Uint{
+		"parse":       mustUint(t, "0"),
+		"parse -0":    mustUint(t, "-000"),
+		"new":         fromNew,
+		"from":        bigint.FromUint64(0),
+		"sub":         fromSub,
+		"scan":        scanned,
+		"unmarshal":   unmarshaled,
+		"int to uint": fromInt,
+	} {
+		assert.True(t, reflect.DeepEqual(zeroU, got), name)
+	}
+
+	for name, got := range map[string]bigint.Int{
+		"parse":    mustInt(t, "-0"),
+		"from big": bigint.FromBig(new(big.Int)),
+		"from":     bigint.FromInt64(0),
+		"add":      minusOne.Add(one.Int()),
+		"sub":      minusOne.Sub(minusOne),
+		"neg":      zeroI.Neg(),
+		"uint sub": one.Sub(one),
+		"uint add": zeroU.Int().Add(zeroU.Int()),
+		"uint int": zeroU.Int(),
+	} {
+		assert.True(t, reflect.DeepEqual(zeroI, got), name)
+	}
+
+	assert.True(t, reflect.DeepEqual(zeroU, zeroU.Add(zeroU)))
 }

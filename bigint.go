@@ -55,6 +55,15 @@ func clone(v *big.Int) *big.Int {
 	return new(big.Int).Set(view(v))
 }
 
+// norm returns v, or nil when v is zero, so every zero has one internal form.
+func norm(v *big.Int) *big.Int {
+	if v.Sign() == 0 {
+		return nil
+	}
+
+	return v
+}
+
 // parse reads s as base-10, with the rule of [big.Int.SetString].
 func parse(s string) (*big.Int, error) {
 	v, ok := new(big.Int).SetString(s, base10)
@@ -62,7 +71,7 @@ func parse(s string) (*big.Int, error) {
 		return nil, werr.Wrap(ErrInvalid)
 	}
 
-	return v, nil
+	return norm(v), nil
 }
 
 // scanSource converts a database/sql source to decimal text. A nil source is

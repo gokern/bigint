@@ -14,3 +14,4 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `String`, `Big`, `Sign`, `IsZero`, `Cmp`, `Equal`, `BitLen`, `Add`, `Sub`,
   `Neg`, `Uint64`, `Int64`, `Uint.Int`, `Int.Uint` and `Uint.Humanize`.
 - Text, JSON and `database/sql` codecs that encode as a `*big.Int` does.
+- Every zero has one internal form, so `reflect.DeepEqual` agrees with `Equal` on zero.

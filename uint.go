@@ -24,7 +24,7 @@ func NewUint(v *big.Int) (Uint, error) {
 		return Uint{v: nil}, werr.Wrap(ErrNegative)
 	}
 
-	return Uint{v: new(big.Int).Set(v)}, nil
+	return Uint{v: norm(new(big.Int).Set(v))}, nil
 }
 
 // ParseUint reads a base-10 integer with the rule of [big.Int.SetString]: an
@@ -36,7 +36,7 @@ func ParseUint(s string) (Uint, error) {
 		return Uint{v: nil}, err
 	}
 
-	if parsed.Sign() < 0 {
+	if sign(parsed) < 0 {
 		return Uint{v: nil}, werr.Wrap(ErrNegative)
 	}
 
@@ -84,12 +84,12 @@ func (u Uint) Uint64() (uint64, bool) {
 
 // Add returns u + o.
 func (u Uint) Add(o Uint) Uint {
-	return Uint{v: new(big.Int).Add(view(u.v), view(o.v))}
+	return Uint{v: norm(new(big.Int).Add(view(u.v), view(o.v)))}
 }
 
 // Sub returns u - o, which is negative when o is greater.
 func (u Uint) Sub(o Uint) Int {
-	return Int{v: new(big.Int).Sub(view(u.v), view(o.v))}
+	return Int{v: norm(new(big.Int).Sub(view(u.v), view(o.v)))}
 }
 
 // Int returns the same value as a signed [Int].

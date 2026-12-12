@@ -4,8 +4,6 @@ import (
 	"database/sql/driver"
 	"math/big"
 	"strings"
-
-	"github.com/gokern/werr/v2"
 )
 
 // Uint is an immutable non-negative integer of any size. The zero value is 0.
@@ -21,7 +19,7 @@ type Uint struct {
 // [ErrNegative].
 func NewUint(v *big.Int) (Uint, error) {
 	if v == nil || v.Sign() < 0 {
-		return Uint{v: nil}, werr.Wrap(ErrNegative)
+		return Uint{v: nil}, ErrNegative
 	}
 
 	return Uint{v: norm(new(big.Int).Set(v))}, nil
@@ -37,7 +35,7 @@ func ParseUint(s string) (Uint, error) {
 	}
 
 	if sign(parsed) < 0 {
-		return Uint{v: nil}, werr.Wrap(ErrNegative)
+		return Uint{v: nil}, ErrNegative
 	}
 
 	return Uint{v: parsed}, nil

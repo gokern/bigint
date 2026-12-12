@@ -35,7 +35,6 @@ linters:
             - $gostd
             - github.com/gokern/bigint
             - github.com/gokern/null
-            - github.com/gokern/werr/v2
             - github.com/stretchr/testify
     ireturn:
       allow:

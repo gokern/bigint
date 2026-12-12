@@ -3,8 +3,6 @@ package bigint
 import (
 	"database/sql/driver"
 	"math/big"
-
-	"github.com/gokern/werr/v2"
 )
 
 // Int is an immutable signed integer of any size. The zero value is 0. An Int
@@ -99,7 +97,7 @@ func (i Int) Neg() Int {
 // Uint returns the same value as a [Uint]; a negative value is [ErrNegative].
 func (i Int) Uint() (Uint, error) {
 	if sign(i.v) < 0 {
-		return Uint{}, werr.Wrap(ErrNegative)
+		return Uint{}, ErrNegative
 	}
 
 	return Uint{v: i.v}, nil

@@ -5,21 +5,17 @@ import (
 	"errors"
 	"math/big"
 	"strconv"
-
-	"github.com/gokern/werr/v2"
 )
 
 const base10 = 10
 
 var (
-	// ErrInvalid is returned, wrapped by werr, for text or a database value
-	// that is not a base-10 integer. The rejected input is never part of the
-	// error.
-	ErrInvalid = errors.New("invalid integer")
+	// ErrInvalid is returned for text or a database value that is not a
+	// base-10 integer. The rejected input is never part of the error.
+	ErrInvalid = errors.New("bigint: invalid integer")
 
-	// ErrNegative is returned, wrapped by werr, when a negative value is
-	// offered to a [Uint].
-	ErrNegative = errors.New("negative integer")
+	// ErrNegative is returned when a negative value is offered to a [Uint].
+	ErrNegative = errors.New("bigint: negative integer")
 )
 
 // view returns v, or a fresh zero when v is nil. The result is read-only.
@@ -68,7 +64,7 @@ func norm(v *big.Int) *big.Int {
 func parse(s string) (*big.Int, error) {
 	v, ok := new(big.Int).SetString(s, base10)
 	if !ok {
-		return nil, werr.Wrap(ErrInvalid)
+		return nil, ErrInvalid
 	}
 
 	return norm(v), nil
@@ -87,7 +83,7 @@ func scanSource(src any) (string, bool, error) {
 	case int64:
 		return strconv.FormatInt(typed, base10), false, nil
 	default:
-		return "", false, werr.Wrap(ErrInvalid)
+		return "", false, ErrInvalid
 	}
 }
 
